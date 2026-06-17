@@ -1,0 +1,3 @@
+display_name: WeChat Article Visual Pipeline
+short_description: WeChat cover and inline image planning
+default_prompt: 为这篇微信公众号文章规划封面和正文配图，并固化品牌视觉规则。
