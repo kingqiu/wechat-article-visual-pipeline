@@ -78,11 +78,31 @@ If the user asks to "plan", "analyze", "think about", or "give ideas", stop at t
 
 If the user asks to "generate", "make images", "output covers", or "produce illustrations", proceed with the appropriate downstream route:
 
-- For programmatic WeChat cover pairs, use the HTML/CSS rendering pattern from `guizang-social-card-skill`.
+- For WeChat cover generation, prefer image generation when the user wants an organic editorial image. Do not default to HTML/CSS Chinese title overlays; the user has found them visually stiff and often ugly. Use HTML/CSS only when the user explicitly asks for programmatic cover rendering or when exact typography is more important than illustration quality.
 - For hand-drawn inline illustrations, use `image_gen` and follow the selected brand mode.
 - For `xiaoxiaoke-signal`, load `liangkeban-xiaoxiaoke-illustrations` references as needed and adapt only if the user wants that IP style.
 
 Generate each inline illustration as a separate `16:9` image. Do not pack multiple article images into one canvas.
+
+### 4.5 Assemble The Final Article
+
+When images are generated for an article in a local Obsidian/WeChat content directory, finish the production loop unless the user asks to stop earlier:
+
+1. Copy generated assets into the article directory, preserving originals under the generator output folder.
+2. Use stable folders:
+
+```text
+images/
+  cover-21x9.png
+  cover-1x1.png
+  inline-illustrations/
+    01-*.png
+    02-*.png
+```
+
+3. Insert Markdown image references into a new final article version. Do not overwrite the latest text-only version unless the user explicitly asks.
+4. Place each inline image after the section it explains, not at evenly spaced intervals.
+5. Verify every inserted relative image path exists.
 
 ### 5. Save And Name Outputs
 

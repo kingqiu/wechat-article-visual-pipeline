@@ -21,17 +21,20 @@ Default inline article image:
 ## Suggested Folder Layout
 
 ```text
-wechat-visual-<article-slug>/
-  visual-brief.md
-  brand-memory.md
-  cover/
+<article-directory>/
+  v1_YYYYMMDD_title.md
+  v2_YYYYMMDD_title.md
+  vN_final_YYYYMMDD_title.md
+  images/
     cover-21x9.png
     cover-1x1.png
-  inline-illustrations/
-    01-core-thesis.png
-    02-process-map.png
-    03-closing-model.png
+    inline-illustrations/
+      01-core-thesis.png
+      02-process-map.png
+      03-closing-model.png
 ```
+
+If the article is not already in a content directory, use `wechat-visual-<article-slug>/` as a standalone package. If it is already in Obsidian, save images under that article directory.
 
 ## Delivery Checklist
 
@@ -39,6 +42,9 @@ wechat-visual-<article-slug>/
 - Inline shot list has clear article placement.
 - Each image has a reason to exist.
 - Brand memory is explicit enough to reuse next time.
+- Generated assets copied into the article directory when applicable.
+- Final Markdown version created with relative image paths when the user asks for a finished article.
+- Every referenced image path exists.
 - No fake data or unsupported claims.
 - No tiny unreadable text.
 - No decorative filler image.

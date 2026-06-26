@@ -61,6 +61,8 @@ Avoid:
 - Robot head, glowing brain, random circuit board, magic portal, generic person staring at screen.
 - Big decorative gradient with no relation to the article.
 - A title pasted over a generic illustration.
+- Covers that try to show every good visual anchor at once. Use one dominant metaphor plus at most 1-2 supporting details.
+- HTML/CSS title overlays by default. For this user's WeChat covers, generated editorial typography is acceptable when it looks natural; programmatic overlays often feel stiff.
 
 ## Inline Illustration Shot List
 
@@ -123,3 +125,17 @@ Use this compact template unless the user asks for more detail:
 - Annotation rules:
 - Forbidden patterns:
 ```
+
+## Final Assembly Plan
+
+When the task includes generated visuals, include a short assembly plan:
+
+```text
+Cover save path:
+Inline image folder:
+Final markdown filename:
+Image insertion points:
+Paths to verify:
+```
+
+Do not treat visual production as complete until assets are saved and the final Markdown version references them correctly, when the user has asked for a finished article package.

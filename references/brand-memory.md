@@ -87,3 +87,5 @@ Use for opinion essays, cultural/industry commentary, or articles that need a st
 - Screenshot text too small to read on mobile.
 - Ten illustrations with ten unrelated styles.
 - Overusing brand colors until every page feels the same.
+- Overloaded covers that include every metaphor from the article.
+- Defaulting to HTML/CSS Chinese title overlays for WeChat covers; use only when explicitly requested or when exact text fidelity outweighs visual quality.
