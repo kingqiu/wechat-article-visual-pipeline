@@ -17,6 +17,7 @@ Default inline article image:
 - Recommended working size: `1600 x 900` or higher.
 - Background: clean, readable on mobile, not overly dark unless article tone requires it.
 - Text: short Chinese labels only; avoid full sentences unless critical.
+- Inline illustration titles should not include article section numbering such as “一、二、三” or “01/02”. Use the visual's own concise title instead.
 
 ## Suggested Folder Layout
 
@@ -36,6 +37,12 @@ Default inline article image:
 
 If the article is not already in a content directory, use `wechat-visual-<article-slug>/` as a standalone package. If it is already in Obsidian, save images under that article directory.
 
+## Visual Production Rule
+
+- Covers and article illustrations should be generated as complete images with GPT-Image / `image_gen` by default.
+- Do not use component-card layouts, HTML/CSS rendering, script-built collage, or mechanically assembled chart-card images for covers or article illustrations unless the user explicitly requests or approves that production path.
+- Before showing an image, reject drafts that look like UI components pasted onto a canvas, HTML templates, PPT cards, or script-assembled charts rather than a coherent image.
+
 ## Delivery Checklist
 
 - Cover pair planned as two compositions.
@@ -48,3 +55,4 @@ If the article is not already in a content directory, use `wechat-visual-<articl
 - No fake data or unsupported claims.
 - No tiny unreadable text.
 - No decorative filler image.
+- Before copying to the article directory, compare the planned asset manifest against the actual filenames. A revision must not silently drop planned image guidance, retain stale output, or leave the final Markdown pointing to an older asset version.

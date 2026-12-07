@@ -1,6 +1,6 @@
 ---
 name: wechat-article-visual-pipeline
-description: Plan and generate a reusable WeChat Official Account visual production brief from Chinese articles. Use when the user asks for 微信公众号封面, 公众号头图, 公众号正文配图, 文章配图策略, shot list, visual brief, brand kit, 品牌记忆, or turning a WeChat article into a cover plus inline illustration plan.
+description: Plan and generate a reusable WeChat Official Account visual production brief from Chinese articles. Use when the user asks for 微信公众号封面, 公众号头图, Dan Koe 黑白风格, 公众号正文配图, 文章配图策略, shot list, visual brief, brand kit, 品牌记忆, or turning a WeChat article into a cover plus inline illustration plan.
 ---
 
 # WeChat Article Visual Pipeline
@@ -10,6 +10,10 @@ description: Plan and generate a reusable WeChat Official Account visual product
 Turn a Chinese WeChat article into a reusable visual production plan: a paired cover direction, an inline illustration shot list, and a stable brand memory for future articles.
 
 This skill is the upstream planning layer for WeChat visuals. It does not replace `guizang-social-card-skill` for Xiaohongshu/social-card rendering, and it does not replace `liangkeban-xiaoxiaoke-illustrations` for a specific hand-drawn IP style. Borrow their core ideas: convert text into a visual argument, keep styles reusable, and avoid making images that merely decorate the article.
+
+## Saved Style Alias
+
+用户说“用 Dan Koe 黑白风格做公众号头图”时，直接选择 `dan-koe-etching` 并读取 `references/dan-koe-etching.md`。这是已确认的简称，表示黑白蚀刻版画、纯图无字、按文章内容设计视觉隐喻；无需用户重复完整模板或再次确认风格。当前请求若另有明确要求，以当前请求为准。
 
 ## What To Produce
 
@@ -34,6 +38,7 @@ Read only the files needed for the current task:
 - `references/article-visual-planning.md` for article digestion, shot-list selection, and visual-brief structure.
 - `references/brand-memory.md` for reusable WeChat brand kit, tone, visual defaults, and forbidden styles.
 - `references/wechat-output-specs.md` for cover pair, inline illustration ratios, naming, and delivery expectations.
+- `references/dan-koe-etching.md` when the user requests Dan Koe 风格、黑白蚀刻版画 or a monochrome conceptual pure-image cover; contains the reusable user-supplied prompt template.
 
 ## Workflow
 
@@ -69,16 +74,30 @@ Use `references/brand-memory.md`. Before proposing visuals, establish the articl
 - `whiteboard-explainer`: clean hand-drawn logic, good for methods and frameworks.
 - `xiaoxiaoke-signal`: strange hand-drawn metaphor with a small black character, good for conceptual turns.
 - `magazine-cover`: stronger editorial atmosphere, good for essays and opinion pieces.
+- `dan-koe-etching`: pure black-and-white engraving with one conceptual visual metaphor, good for business reflections and philosophical/editorial essays. Read `references/dan-koe-etching.md` when selected. This is an optional style, not the new default.
+
+For `dan-koe-etching`, the title is semantic input, not text to render. Its no-text/no-signature rule overrides generic title and brand-signature suggestions. Honor the requested image count and aspect ratio; a single cover request does not require an additional square image or inline illustration plan.
 
 If the user has an existing brand preference, keep it. Otherwise choose one mode and write a reusable brand memory block at the end of the brief.
 
 ### 4. Decide Whether To Generate Images
 
+Before generating or redrawing any asset, make an **asset-to-layout decision** for every proposed visual:
+
+- the exact insertion bay and its ratio;
+- what share of the page the visual should occupy;
+- whether a supplied source asset should be kept intact, cropped, redrawn, or omitted;
+- the text-safe and must-not-crop zones;
+- the reason this is the right orientation before any image is made.
+
+Do this after choosing the cover or card composition, not before it. Do not generate a portrait asset simply because the destination page is portrait: a landscape proof image may belong as a wide evidence band, and a portrait illustration may be wrong for the page even when it looks good alone.
+
 If the user asks to "plan", "analyze", "think about", or "give ideas", stop at the visual brief.
 
 If the user asks to "generate", "make images", "output covers", or "produce illustrations", proceed with the appropriate downstream route:
 
-- For WeChat cover generation, prefer image generation when the user wants an organic editorial image. Do not default to HTML/CSS Chinese title overlays; the user has found them visually stiff and often ugly. Use HTML/CSS only when the user explicitly asks for programmatic cover rendering or when exact typography is more important than illustration quality.
+- For WeChat or Xiaohongshu cover generation, default to direct GPT-Image / `image_gen` generation of a complete visual image. Do not use component-card layouts, HTML/CSS-rendered covers, script-built compositions, or mechanically assembled collage/card designs as the default path. These approaches have repeatedly produced stiff, ugly, low-end results for this user. Use them only when the user explicitly asks for programmatic rendering or explicitly approves that tradeoff.
+- For WeChat inline article illustrations and Xiaohongshu content cards, default to GPT-Image / `image_gen` generation, including data-driven or paper-based visuals. Do not create script-built, HTML/CSS-rendered, component-card, or mechanically assembled chart-card images as the default production path. Use programmatic charts only when the user explicitly asks for exact chart rendering or approves that tradeoff.
 - For hand-drawn inline illustrations, use `image_gen` and follow the selected brand mode.
 - For `xiaoxiaoke-signal`, load `liangkeban-xiaoxiaoke-illustrations` references as needed and adapt only if the user wants that IP style.
 

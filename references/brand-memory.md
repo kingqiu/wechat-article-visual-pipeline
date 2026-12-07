@@ -63,6 +63,10 @@ Use for opinion essays, cultural/industry commentary, or articles that need a st
 - Visual language: one central metaphor, photo/illustration well, editorial spacing.
 - Avoid: busy collage, luxury-magazine imitation, flat beige page with no atmosphere.
 
+### dan-koe-etching
+
+Optional pure-image mode for business reflections and philosophical/editorial essays. Read [dan-koe-etching.md](dan-koe-etching.md) for the reusable prompt template. Use black-and-white engraving, varied line density and one content-specific metaphor. No typography, brand signature or watermark; this overrides the generic text suggestions below. Reconsider the subject and composition for every article.
+
 ## Cover Brand Rules
 
 - The 21:9 cover should carry the full meaning of the title and one visual relationship.

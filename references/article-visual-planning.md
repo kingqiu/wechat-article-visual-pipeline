@@ -64,6 +64,16 @@ Avoid:
 - Covers that try to show every good visual anchor at once. Use one dominant metaphor plus at most 1-2 supporting details.
 - HTML/CSS title overlays by default. For this user's WeChat covers, generated editorial typography is acceptable when it looks natural; programmatic overlays often feel stiff.
 
+### Reference And Composition Gate
+
+When the user provides previously published covers or states visual dislikes, treat those as a hard routing signal, not loose inspiration. Before proposing or generating variants:
+
+1. name the shared visual grammar in the references (type hierarchy, density, illustration/photo role, palette, and negative space);
+2. name any explicit forbidden motifs;
+3. choose the cover composition and the image insertion bay; then decide the asset orientation and generation prompt.
+
+Do not revive a rejected motif in a later option just because it is a familiar AI/product metaphor. A "console", "workbench", dashboard, generic person, or portrait illustration may fit the topic semantically and still be wrong for the established visual language.
+
 ## Inline Illustration Shot List
 
 Default count:
