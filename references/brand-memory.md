@@ -85,7 +85,9 @@ Optional pure-image mode for business reflections and philosophical/editorial es
 
 ## Anti-Patterns
 
-- Generic AI robot/brain/circuit imagery.
+- Generic AI robot/brain/circuit imagery, glowing blue sci-fi globes, and stock-like mechanical hands.
+- Q-version/chibi cartoon mascots, comic speech bubbles, sticky-note clutter, and candy-colored cartoon scenes (retired).
+- Sterile CAD folder/ruler line diagrams posing as magazine covers.
 - Stock-like people staring at laptops.
 - Decorative diagrams that do not explain the text.
 - Screenshot text too small to read on mobile.

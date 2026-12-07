@@ -1,6 +1,6 @@
 ---
 name: wechat-article-visual-pipeline
-description: Plan and generate a reusable WeChat Official Account visual production brief from Chinese articles. Use when the user asks for 微信公众号封面, 公众号头图, Dan Koe 黑白风格, 公众号正文配图, 文章配图策略, shot list, visual brief, brand kit, 品牌记忆, or turning a WeChat article into a cover plus inline illustration plan.
+description: Plan and generate a reusable WeChat Official Account visual production brief, cover images, and inline illustrations from Chinese articles. Use when the user asks for 微信公众号封面, 公众号头图, 头图风格模板, Dan Koe 黑白风格, 公众号正文配图, 文章配图策略, shot list, visual brief, brand kit, 品牌记忆, or turning a WeChat article into a cover plus inline illustration plan.
 ---
 
 # WeChat Article Visual Pipeline
@@ -13,7 +13,7 @@ This skill is the upstream planning layer for WeChat visuals. It does not replac
 
 ## Saved Style Alias
 
-用户说“用 Dan Koe 黑白风格做公众号头图”时，直接选择 `dan-koe-etching` 并读取 `references/dan-koe-etching.md`。这是已确认的简称，表示黑白蚀刻版画、纯图无字、按文章内容设计视觉隐喻；无需用户重复完整模板或再次确认风格。当前请求若另有明确要求，以当前请求为准。
+用户说“用 Dan Koe 黑白风格做公众号头图”时，直接选择 `piranesi-etching`（别名 `dan-koe-etching`）并读取 `references/dan-koe-etching.md`。这是已确认的简称，表示黑白蚀刻版画、纯图无字、按文章内容设计视觉隐喻；无需用户重复完整模板或再次确认风格。当前请求若另有明确要求，以当前请求为准。
 
 ## What To Produce
 
@@ -35,10 +35,11 @@ Do not produce:
 
 Read only the files needed for the current task:
 
+- `references/cover-styles.md` for the 5 curated fine-art WeChat cover style templates (`surreal-oil-poetics`, `piranesi-etching`, `negative-space-concept`, `new-yorker-ink-ip`, `editorial-still-life`), default brand signature (`「两克伴」出品`), and retired anti-patterns.
 - `references/article-visual-planning.md` for article digestion, shot-list selection, and visual-brief structure.
 - `references/brand-memory.md` for reusable WeChat brand kit, tone, visual defaults, and forbidden styles.
 - `references/wechat-output-specs.md` for cover pair, inline illustration ratios, naming, and delivery expectations.
-- `references/dan-koe-etching.md` when the user requests Dan Koe 风格、黑白蚀刻版画 or a monochrome conceptual pure-image cover; contains the reusable user-supplied prompt template.
+- `references/dan-koe-etching.md` when the user requests Dan Koe 风格、黑白蚀刻版画 or a monochrome conceptual pure-image cover (`piranesi-etching` / `dan-koe-etching`); contains the reusable user-supplied prompt template.
 
 ## Workflow
 
@@ -68,15 +69,23 @@ Do not average the article into evenly spaced pictures. Choose cognitive anchors
 
 ### 3. Apply Or Update Brand Memory
 
-Use `references/brand-memory.md`. Before proposing visuals, establish the article's brand mode:
+Use `references/cover-styles.md` (for covers) and `references/brand-memory.md` (for full-article brand memory).
+
+**5 Curated WeChat Cover Style Templates** (list all 5 when the user asks what cover styles exist; all except `piranesi-etching` default to refined Chinese main headline + subtitle + bottom-right `「两克伴」出品`):
+
+- `surreal-oil-poetics`: René Magritte × Edward Hopper full-bleed impasto oil/gouache architectural light & poetic horizon; best for annual reviews and macro AI trend essays.
+- `piranesi-etching` (alias `dan-koe-etching`): Piranesi × Escher 19th-century pure black-and-white copperplate engraving with one monumental conceptual metaphor; **strictly pure image with zero text, letters, numbers, logos, or watermarks**. Read `references/dan-koe-etching.md`.
+- `negative-space-concept`: Noma Bar figure-ground negative-space visual pun in 2-3 matte flat tones (off-white, ink-black, signal red or Klein blue); best for buzzword demystification, architecture/company comparisons, and sharp takes.
+- `new-yorker-ink-ip`: Saul Steinberg *The New Yorker* dip-pen ink humor featuring「小小克」(black ink figure + crimson scarf) on generous white paper with zero speech bubbles or sticky notes; best for hands-on tool reviews and workflow essays.
+- `editorial-still-life`: *Kinfolk* × *单读* tactile cotton-rag paper cover with a softly framed natural-light sculptural still-life plate on the left and restrained Songti hierarchy on the right (never sterile CAD folders/rulers); best for interviews, methodology essays, and booklists.
+
+**Inline Illustration Modes (`16:9`)**:
 
 - `tech-editorial`: calm, exact, restrained, good for AI/product/engineering essays.
 - `whiteboard-explainer`: clean hand-drawn logic, good for methods and frameworks.
 - `xiaoxiaoke-signal`: strange hand-drawn metaphor with a small black character, good for conceptual turns.
-- `magazine-cover`: stronger editorial atmosphere, good for essays and opinion pieces.
-- `dan-koe-etching`: pure black-and-white engraving with one conceptual visual metaphor, good for business reflections and philosophical/editorial essays. Read `references/dan-koe-etching.md` when selected. This is an optional style, not the new default.
 
-For `dan-koe-etching`, the title is semantic input, not text to render. Its no-text/no-signature rule overrides generic title and brand-signature suggestions. Honor the requested image count and aspect ratio; a single cover request does not require an additional square image or inline illustration plan.
+For `piranesi-etching` / `dan-koe-etching`, the title is semantic input, not text to render. Its no-text/no-signature rule overrides generic title and brand-signature suggestions. Honor the requested image count and aspect ratio; a single cover request does not require an additional square image or inline illustration plan.
 
 If the user has an existing brand preference, keep it. Otherwise choose one mode and write a reusable brand memory block at the end of the brief.
 
